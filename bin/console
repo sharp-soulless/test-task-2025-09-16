@@ -1,0 +1,16 @@
+#!/usr/bin/env php
+<?php
+
+use App\Commands\SeedCommand;
+use Doctrine\ORM\Tools\Console\ConsoleRunner;
+use Doctrine\ORM\Tools\Console\EntityManagerProvider\SingleManagerProvider;
+use Symfony\Component\Console\Application;
+
+require __DIR__ . '/../bootstrap/app.php';
+
+ConsoleRunner::run(
+        new SingleManagerProvider($entityManager),
+        [
+            new SeedCommand($entityManager)
+        ]
+);
