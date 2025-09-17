@@ -40,7 +40,6 @@ class ProductsWithPropertiesSeeder
             if (! $product->id) {
                 $this->em->persist($product);
                 $this->em->flush();
-                $product = $this->em->getRepository(Product::class)->findOneByTitle($name);
             }
 
             foreach ($properties as $property => $value) {
